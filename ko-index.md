@@ -6,7 +6,7 @@
 - 상세정보
   - [Kakaobot](https://github.com/Katinor/kakaobot.py/wiki/ko-Kakaobot) - 별도의 객체에 소속되지 않고 모듈에서 자체적으로 제공하는 전역변수 및 함수의 목록
   - [Client](https://github.com/Katinor/kakaobot.py/wiki/ko-Client) - Client 클래스 정보
-    - Kboard
-    - Message
-    - Mbutton
-    - Photo
+    - [Kboard](https://github.com/Katinor/kakaobot.py/wiki/ko-Kboard)
+    - [Message](https://github.com/Katinor/kakaobot.py/wiki/ko-Message)
+    - [Mbutton](https://github.com/Katinor/kakaobot.py/wiki/ko-Mbutton)
+    - [Photo](https://github.com/Katinor/kakaobot.py/wiki/ko-Photo)
