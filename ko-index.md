@@ -3,9 +3,9 @@
 
 ## 목록
 - [빠르게 시작하기](https://github.com/Katinor/kakaobot.py/wiki/ko-quickstart)
-- Basic Class
+- 상세정보
   - Kakaobot
-  - Client
+  - [Client](https://github.com/Katinor/kakaobot.py/wiki/ko-Client) - Client 클래스 정보
     - Kboard
     - Message
     - Mbutton
