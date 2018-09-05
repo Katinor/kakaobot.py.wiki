@@ -1,7 +1,7 @@
 # Frontpage / EN
 This is a front page of kakaobot.py wiki.
 
-** List of Contents **
+## List of Contents
 - Installation
 - Example
 - Usage
