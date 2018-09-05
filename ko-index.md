@@ -4,7 +4,7 @@
 ## 목록
 - [빠르게 시작하기](https://github.com/Katinor/kakaobot.py/wiki/ko-quickstart)
 - 상세정보
-  - Kakaobot
+  - [Kakaobot](https://github.com/Katinor/kakaobot.py/wiki/ko-Kakaobot) - 별도의 객체에 소속되지 않고 모듈에서 자체적으로 제공하는 전역변수 및 함수의 목록
   - [Client](https://github.com/Katinor/kakaobot.py/wiki/ko-Client) - Client 클래스 정보
     - Kboard
     - Message
