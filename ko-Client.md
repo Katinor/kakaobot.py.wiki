@@ -6,8 +6,8 @@ kakaobot.py는 Client를 선언하고 Client.run()을 통해 챗봇을 활성화
 | 매개변수 | 타입 | 필수여부 | 설명 |
 | ---- | ---- | -------- | ----------- |
 | port | int | Optional | 카카오톡 플러스친구 API와 통신할 웹서버의 포트번호입니다. 생략시 Flask의 기본 포트번호인 5000이 적용됩니다. |
-| kboard | [Kboard](#Kboard) | Optional | 챗봇 사용자가 처음으로 이 챗봇의 채팅방에 들어올 때 적용되는 Kboard입니다. 생략시 빈 Kboard 가 적용됩니다. |
-| error_text | [Message](#message) | Optional | 사용자가 챗봇에게 전달한 메시지가 등록된 명령어들을 어느것도 만족하지 않을 경우 사용자에게 전달되는 메시지입니다. 생략시 "Error occured" 라고 챗봇이 말합니다.<br>set_extra()로 등록된 함수가 있다면 이 메시지가 전달되지 않습니다. (다른 데코레이터로 등록된 명령어들을 만족하는 메세지를 제외한 모든 메세지가 그 함수를 명령어처럼 발동시키기 때문입니다.)  |
+| kboard | [Kboard] | Optional | 챗봇 사용자가 처음으로 이 챗봇의 채팅방에 들어올 때 적용되는 Kboard입니다. 생략시 빈 Kboard 가 적용됩니다. |
+| error_text | [Message] | Optional | 사용자가 챗봇에게 전달한 메시지가 등록된 명령어들을 어느것도 만족하지 않을 경우 사용자에게 전달되는 메시지입니다. 생략시 "Error occured" 라고 챗봇이 말합니다.<br>set_extra()로 등록된 함수가 있다면 이 메시지가 전달되지 않습니다. (다른 데코레이터로 등록된 명령어들을 만족하는 메세지를 제외한 모든 메세지가 그 함수를 명령어처럼 발동시키기 때문입니다.)  |
 
 ### `명령어 등록시의 주의점`
 
@@ -17,7 +17,7 @@ kakaobot.py는 Client를 선언하고 Client.run()을 통해 챗봇을 활성화
 
 ### `add_command(command_list)`
 
- - 명령어를 등록하기 위한 데코레이터입니다. 반드시 [Message](#Message) 객체를 반환해야만 합니다.
+ - 명령어를 등록하기 위한 데코레이터입니다. 반드시 [Message] 객체를 반환해야만 합니다.
  - `command_list`에 전달된 `배열의 인자`들이 명령어가 됩니다. 생략하면 대상이 되는 `함수의 이름`이 명령어가 됩니다.
  - 이 데코레이터로 등록된 함수는 사용자가 `명령어를 정확히 말했을 때` 동작합니다.
  - 이 데코레이터로 등록된 함수는 `하나의 매개변수를 필요로 합니다.`
@@ -34,7 +34,7 @@ def greeting(user_key):
 
 ### `add_prefix_command(command_list, preserve_prefix)`
 
- - 명령어를 등록하기 위한 데코레이터입니다. 반드시 [Message](#Message) 객체를 반환해야만 합니다.
+ - 명령어를 등록하기 위한 데코레이터입니다. 반드시 [Message] 객체를 반환해야만 합니다.
  - `command_list`에 전달된 `배열의 인자`들이 명령어가 됩니다. 배열이 없으면 대상이 되는 `함수의 이름`이 명령어가 됩니다.
  - `preserve_prefix`를 생략하면 기본값인 False가 들어갑니다.
  - 이 데코레이터로 등록된 함수는 사용자가 `명령어를 첫 어절로 말했을 때` 동작합니다.
@@ -60,7 +60,7 @@ def 따라해(user_key,content):
 
 ### `add_regex_command(regex_string)`
 
- - 명령어를 등록하기 위한 데코레이터입니다. 반드시 [Message](#Message) 객체를 반환해야만 합니다.
+ - 명령어를 등록하기 위한 데코레이터입니다. 반드시 [Message] 객체를 반환해야만 합니다.
  - 데코레이터로 전달된 `정규식 표현`이 명령어가 됩니다.
  - 이 데코레이터로 등록된 함수는 사용자가 `명령어의 패턴을 만족하도록 말했을 때` 동작합니다.
  - 이 데코레이터로 등록된 함수는 `두 개의 매개변수를 필요로 합니다.`
@@ -77,7 +77,7 @@ def temp_regex_com(user_key,content):
 
 ### `set_extra()`
 
- - 명령어를 등록하기 위한 데코레이터입니다. 반드시 [Message](#Message) 객체를 반환해야만 합니다.
+ - 명령어를 등록하기 위한 데코레이터입니다. 반드시 [Message] 객체를 반환해야만 합니다.
  - 이 데코레이터로 등록된 함수는 사용자가 `위의 세 데코레이터로 등록되지 않은 말을 했을 때` 동작합니다.
  - 이 데코레이터로 등록된 함수는 `두 개의 매개변수를 필요로 합니다.`
 
@@ -115,3 +115,6 @@ def extra_func(user_key,content):
 ### `run()`
 
 챗봇을 작동시키기 위한 웹서버가 켜집니다.
+
+[Kboard]: https://github.com/Katinor/kakaobot.py/wiki/ko-Kboard
+[Message]: https://github.com/Katinor/kakaobot.py/wiki/ko-Message
